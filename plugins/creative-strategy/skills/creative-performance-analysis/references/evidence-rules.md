@@ -138,7 +138,7 @@ Calculate ratios from compatible totals, never the mean of row-level ratios.
 | --- | --- | --- |
 | Attributed ROAS | Attributed revenue ÷ spend | Preserve the same channel, model, window and reporting basis. |
 | New-customer ROAS | Attributed new-customer revenue ÷ relevant spend | Not total ROAS or blended acquisition efficiency. |
-| Acquisition cost | Relevant spend ÷ new customers | If only new orders are available, label cost per new order or the documented nCAC proxy; do not silently treat orders as unique new buyers. |
+| Acquisition cost | Relevant spend ÷ new customers | If only new orders are available, label cost per new order (`cost_per_new_order` in `creative_metrics.py`) or the documented nCAC proxy; do not silently treat orders as unique new buyers. |
 | Cost per order/result | Spend ÷ the named orders/results | State which result; fractional attributed orders may be valid. |
 | AOV / new AOV | Matching revenue ÷ matching orders / new orders | Preserve total versus new and gross versus net definitions. |
 | CTR | Defined clicks ÷ impressions | Link, outbound, unique and all clicks are different measures. |

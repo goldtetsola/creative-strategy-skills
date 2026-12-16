@@ -8,8 +8,11 @@ overlap and are not near-uniform. A match is a candidate: look at the images the
 "same". Uses only ffmpeg, ffprobe and the standard library.
 
 Writes under --out (any folder outside this skill's own files): assets/ holds one fingerprint file per video, keyed by
-the sha256 of its bytes and the sampling settings; views/ holds a first-10-seconds contact sheet per video
-and a side-by-side image of matched frames for each matching row.
+the sha256 of its bytes and the sampling settings. Each run that writes images gets its own folder under views/,
+named in the output, holding a first-10-seconds contact sheet per video, a side-by-side image of matched frames
+for each matching row, and result.json naming the source sha256 and row result behind each image. Images are named
+by argument position (1--first10s.jpg, 1-2--opening.jpg). Folders from earlier runs are earlier evidence, not
+this run's.
 
 The tool cannot see crops of 10% or more, mirrored or reversed footage, or a copy shifted by more than
 2 seconds beyond the difference in length. "No match" never means the footage is different.
@@ -26,7 +29,7 @@ import statistics
 import subprocess
 import sys
 import tempfile
-import unicodedata
+import time
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
@@ -138,6 +141,8 @@ def fingerprint(path, assets):
                 "duration_s": round(probe(path), 3),
                 "opening": encode(sample(path, OPEN_OFFSET, OPEN_STEP, OPEN_SECONDS)),
                 "body": encode(sample(path, BODY_OFFSET, BODY_STEP))}
+        if sha256_file(path) != digest:
+            raise CouldNotCheck("the video changed while it was being sampled; run again once the file is settled")
         assets.mkdir(parents=True, exist_ok=True)
         partial = target.with_suffix(".partial")
         partial.write_text(json.dumps(data))
@@ -331,29 +336,6 @@ def choose_temp_folder():
     return "no temporary folder outside the repository is usable"
 
 
-def file_name_safe(name):
-    """A label is part of an image's file name. A fingerprint file chooses its own name, so remove the separators
-    and Windows drive or stream markers that would let it move an image out of the checked folder, and the
-    characters Windows refuses in file names."""
-    return "".join("_" if char in '/\\:<>"|?*' or ord(char) < 32 else char for char in str(name))
-
-
-def name_key(name):
-    """Compare names without case or Unicode composition differences."""
-    return unicodedata.normalize("NFD", unicodedata.normalize("NFD", name).casefold())
-
-
-def unique_label(name, taken):
-    """A label no earlier asset in the batch has under name_key, so its image file names cannot collide either.
-    taken holds the keys of the labels so far and gains the new one."""
-    label, number = name, 1
-    while name_key(label) in taken:
-        number += 1
-        label = f"{name}-{number}"
-    taken.add(name_key(label))
-    return label
-
-
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("assets", nargs="+", help="video files, or fingerprint .json files from an earlier run")
@@ -378,65 +360,90 @@ def main(argv=None):
             asset = {"name": path.stem, "error": str(error)}
         except (OSError, ValueError, KeyError, AttributeError, TypeError) as error:
             asset = {"name": path.stem, "error": f"could not read it ({error.__class__.__name__})"}
-        asset["label"] = unique_label(file_name_safe(asset["name"]), labels)
+        base = label = str(asset["name"])
+        suffix = 1
+        while label in labels:
+            suffix += 1
+            label = f"{base}-{suffix}"
+        asset["label"] = label
+        labels.add(label)
         loaded.append(asset)
-    results, positions, failed = [], [], False
+    results, pairs, failed = [], [], False
     for n, a in enumerate(loaded):
-        for m, b in enumerate(loaded[n + 1:], n + 1):
+        for b in loaded[n + 1:]:
             broken = a.get("error") or b.get("error")
             rows = ({k: {"status": "could not check", "reason": broken} for k in ("opening", "body")}
                     if broken else compare(a, b))
             failed |= any(r["status"] == "could not check" for r in rows.values())
             results.append({"a": a["label"], "b": b["label"], "rows": rows})
-            positions.append((n + 1, m + 1))
+            pairs.append((a, b))
     failed |= any("error" in a for a in loaded)
     notes = []
-    views = out / "views"
+    views, run_views = out / "views", None
+    number = {id(asset): n for n, asset in enumerate(loaded, 1)}    # image names use argument positions
+
+    def image(name, write, assets):
+        """Write one image of these assets into this run's folder."""
+        nonlocal run_views, failed
+        if run_views is None:
+            views.mkdir(parents=True, exist_ok=True)
+            stamp = time.strftime("run-%Y%m%dT%H%M%SZ-", time.gmtime())
+            run_views = Path(tempfile.mkdtemp(prefix=stamp, dir=views))
+        target = run_views / name
+        try:
+            write(target)
+        except CouldNotCheck as error:
+            target.unlink(missing_ok=True)
+            notes.append(f"image not written for {' and '.join(a['label'] for a in assets)}: {error}")
+            failed = True
+            return None
+        return target.name
+
     for asset in loaded:
         if asset.get("source"):
-            try:
-                views.mkdir(parents=True, exist_ok=True)
-                write_sheet(asset["source"], views / f"{asset['label']}--first10s.jpg")
-            except CouldNotCheck as error:
-                notes.append(f"image not written for {asset['label']}: {error}")
-                failed = True
-    sources = {a["label"]: a.get("source") for a in loaded}
-    written = set()
-    for result, (first, second) in zip(results, positions):
+            asset["sheet"] = image(f"{number[id(asset)]}--first10s.jpg",
+                                   lambda target, a=asset: write_sheet(a["source"], target), [asset])
+    for result, (a, b) in zip(results, pairs):
         for name, row in result["rows"].items():
             if row["status"] not in ("match", "same shapes, different colour"):
                 continue
-            gone = [label for label in (result["a"], result["b"]) if not sources[label]]
+            gone = [asset["label"] for asset in (a, b) if not asset.get("source")]
             if gone:
                 notes.append(f"no side-by-side image for {result['a']} and {result['b']} ({name}): the video for "
                              f"{' and '.join(gone)} is no longer available, so this match rests on its saved fingerprint "
                              f"file. Do not call it the same without viewing the footage")
                 continue
-            target = views / f"{result['a']}--{result['b']}--{name}.jpg"
-            if name_key(target.name) in written:
-                # Labels may contain "--", so two pairs can share a name; batch positions keep each pair's image.
-                target = views / f"{result['a']}--{result['b']}--{name}--{first}-{second}.jpg"
-            written.add(name_key(target.name))
-            try:
-                views.mkdir(parents=True, exist_ok=True)
-                write_pair_view(sources[result["a"]], sources[result["b"]], row["view"], target)
-            except CouldNotCheck as error:
-                notes.append(f"image not written for {result['a']} and {result['b']} ({name}): {error}")
-                failed = True
+            made = image(
+                f"{number[id(a)]}-{number[id(b)]}--{name}.jpg",
+                lambda target, left=a, right=b, view=row["view"]: write_pair_view(
+                    left["source"], right["source"], view, target
+                ),
+                [a, b],
+            )
+            if made:
+                row["image"] = made
+    report = {"out": str(out), "views": str(run_views) if run_views else None,
+              "assets": [{k: a.get(k) for k in ("label", "sha256", "duration_s", "sheet", "error")} for a in loaded],
+              "pairs": results, "notes": notes}
+    if run_views:
+        (run_views / "result.json").write_text(json.dumps(report, indent=1))
     if args.json:
-        print(json.dumps({"out": str(out), "assets": [{k: a.get(k) for k in ("label", "sha256", "duration_s", "error")}
-                                                      for a in loaded], "pairs": results, "notes": notes}, indent=1))
+        print(json.dumps(report, indent=1))
     else:
         for a in loaded:
             if "error" in a:
                 print(f"{a['label']}: could not check ({a['error']})")
+            elif a.get("sheet"):
+                print(f"{a['label']}: first 10 seconds in {a['sheet']}")
         for result in results:
             print(f"{result['a']} vs {result['b']}")
             for name, row in result["rows"].items():
-                print(f"  {name}: {describe(row)}")
+                print(f"  {name}: {describe(row)}" + (f" (image {row['image']})" if row.get("image") else ""))
         for note in notes:
             print(note)
-        print(f"fingerprint files are in {out / 'assets'}" + (f" and images in {views}" if views.is_dir() else ""))
+        print(f"fingerprint files are in {out / 'assets'}" + (
+            f" and this run's images in {run_views} (result.json there names what each image shows; other folders in "
+            f"{views} are from earlier runs)" if run_views else ""))
     return 2 if failed else 0
 
 

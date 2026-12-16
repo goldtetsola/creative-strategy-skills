@@ -42,5 +42,19 @@
     {
       "path": "references/voice.md"
     }
+  ],
+  "conditional": [
+    {
+      "path": "references/format-taxonomy-catalog.md",
+      "when": "mapping portfolio format range, diagnosing visual-register concentration, or checking why a format pocket won or stalled"
+    },
+    {
+      "path": "references/coherence-checker.md",
+      "when": "diagnosing a confusing, low-spend stalled, or declining ad alongside account comparison"
+    },
+    {
+      "path": "references/market-cohort-fit.md",
+      "when": "a cohort, age/gender skew, category habit, or acquisition-versus-customer-value difference could change the recommendation"
+    }
   ]
 }

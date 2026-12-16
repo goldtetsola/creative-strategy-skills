@@ -32,6 +32,9 @@ Every analysis runs every step, so every file in this table is required on every
 
 Read these only when their condition holds:
 
+- Mapping portfolio format range, diagnosing visual-register concentration, or checking why a format pocket won or stalled: [format-taxonomy-catalog.md](references/format-taxonomy-catalog.md).
+- Diagnosing a confusing, low-spend stalled, or declining ad alongside account comparison: [coherence-checker.md](references/coherence-checker.md).
+- A cohort, age/gender skew, category habit, or acquisition-versus-customer-value difference could change the recommendation: [market-cohort-fit.md](references/market-cohort-fit.md).
 - A decision shortcut, such as scarcity or social proof, informs a reading: "Heuristics at a decision point" in [mindstates.md](references/mindstates.md) and the catalogue entries it names.
 - You name a mindstate profile: that whole profile in [mindstates.md](references/mindstates.md).
 
@@ -60,7 +63,7 @@ Ask for an input only when it would change the answer.
 
 Run `python3 scripts/csv_inventory.py <file>` on each CSV export before reading its values. Use `scripts/creative_metrics.py` for per-ad sums and ratios in its supported shape; other shapes get transparent calculations at their actual grain. Derive nested windows, such as the last 30, 14, 7 and 3 days, from one daily pull; they are not independent tests.
 
-Build the spend map before choosing ads: spend, share of the population, impressions and outcomes where their bases are comparable. Keep currencies and incompatible populations apart.
+Build the spend map before choosing ads: spend, share of the population, impressions and outcomes where their bases are comparable. Keep currencies and incompatible populations apart. When daily rows are supplied, check [daily trajectory versus period averages](references/inspecting-ads.md#daily-trajectory-versus-period-averages) so a single spike day, isolated bad day, or recent stall does not hide the current trend.
 
 A contrast between two ads teaches something about the creative only after a **fair fight**: comparable launch, eligibility, ad set and budget context in the period. Equal spend isn't required. A missing export row is not zero spend, and current status doesn't show past opportunity. An ad without a fair fight teaches nothing about the creative.
 
@@ -70,9 +73,9 @@ Select ads covering both ends of delivery, spend-versus-outcome disagreements, r
 
 ## 3. Inspect the ads
 
-Inspect each selected ad as [inspecting-ads.md](references/inspecting-ads.md) describes. Every video you explain needs a full capture, read whole and checked against the video at the moments a claim rests on; quick captures only screen. Reuse a reviewed capture of the same bytes before making a new one. Capturing sends the user's video to Google's Gemini and costs API calls, so get the user's yes, naming how many videos, before the first upload ([video-capture.md](references/video-capture.md#run)); without it, explain only what images and existing captures allow.
+Inspect each selected ad as [inspecting-ads.md](references/inspecting-ads.md) describes. Every video you explain needs a full capture, read whole together with its paired `.storyboard.jpg` sheet when present, and checked against the video (or native frames via `--extract-frames`) at the moments a claim rests on; quick captures only screen. Reuse a reviewed capture of the same bytes before making a new one. Capturing sends the user's video to Google's Gemini and costs API calls, so get the user's yes, naming how many videos, before the first upload ([video-capture.md](references/video-capture.md#run)); without it, explain only what images and existing captures allow.
 
-Every explanation passes the evidence gate.
+Every explanation passes the evidence gate. When a low-spend, stalled, or declining ad is hard to follow, check its internal clarity with [coherence-checker.md](references/coherence-checker.md). When mapping format concentration or why a format pocket won or stalled, narrow candidates with [format-taxonomy-catalog.md](references/format-taxonomy-catalog.md) and classify unmatched ads honestly as Novel / Hybrid rather than forcing a label. When cohort skews, category habits, or acquisition-versus-customer-value splits could change the call, check [market-cohort-fit.md](references/market-cohort-fit.md).
 
 Judge each explained ad's opening with [hook-quality.md](references/hook-quality.md): who it stops, why they'd stay, and what sinks it, and whether the body stays in the register the opening sets ([ccs.md](references/ccs.md), Cognitive State Calibration). A blueprint's opening is held to the same test.
 
@@ -102,16 +105,18 @@ Blueprints are creative only: new ads, edits to existing ads, and what to stop r
 
 Recompute every figure you use from its source on its declared basis ([check delivered figures](references/evidence-rules.md#check-delivered-figures-on-their-declared-basis)). Check every claim against the evidence gate and against its capture, image or source rows. Correct what fails and recheck what it touches.
 
-Then write the analysis in the voice [voice.md](references/voice.md) sets, and deliver it the way that file says. The analysis carries meaning; the **Evidence** beneath it in the saved file carries measurement. Talk the reader through it in this flow, with a short heading for each part and the page shape [voice.md](references/voice.md) sets:
+Then write the analysis in the voice and layered-scan shape [voice.md](references/voice.md) sets, and deliver it the way that file says. The analysis carries meaning; the **Evidence** beneath it in the saved file carries measurement, timestamps, raw IDs, and secondary caveats. Apply the two-tier caveat rule from [voice.md](references/voice.md#confidence-and-limits-two-tier-caveats) instead of piling limits into brackets, and keep internal framework labels, form labels, script names, and raw numeric IDs out of the analysis. Talk the reader through it in this flow, with a short heading for each part:
 
-- **What sells and the contrast behind it:** the lesson first, pitched at the brand ("what sells right now is…") with this week's product as its example, then the ads that won and stalled during their fair fight and the exact moment or line that separates them, in words that carry the size of the split.
+- **What sells and the contrast behind it:** the lesson first, pitched at the brand ("what sells right now is…") with this week's product as its example, then the ads that won and stalled during their fair fight and the exact moment or line that separates them, in tight one-insight bullets that carry the size of the split.
 - **Why buyers care:** the want or doubt, in buyers' words when you have them, and how the winner settles it where the other ad doesn't.
 - **The exception:** the ad that breaks the simple version, and what it teaches.
-- **What to shoot or edit next:** the blueprints, best first, talked through as spoken advice. Each says what the ad is and which buyer it speaks to, what the opening must show and do and which existing moment or line it builds on, what changes and what stays, and how to read a win or a quiet run. An edit is plain actions with time ranges.
+- **What to shoot or edit next:** the blueprints, best first, talked through as spoken advice in numbered moves (under ~60 words each, zero form sub-labels). Each says what the ad is and which buyer it speaks to, what the opening must show and do and which existing moment or line it builds on, what changes and what stays, and how to read a win or a quiet run. An edit is plain actions with time ranges.
 - **One thing to watch:** the similarity note: where the ads repeat each other in what they say or how they look, what that costs in reach, and the buyer, angle or format the next shoot should add.
 
 A part the evidence gate blocks is one plain sentence saying what is missing and what it would answer. Mention ads, media or data left out only when they could change a call.
 
+Run `python3 scripts/check_debrief.py "<saved-analysis-path>"` before sending and fix every readability or leak flag (and resolve any >750-word warning by cutting repeats and moved evidence first).
+
 The Evidence holds every judgment the steps' "Done when" checks ask for, so each can be checked: each explained ad with its name, ID, what it shows, its opening judgment, its main motivation and gain-or-loss reading with the quoted words, its figures with period and basis, and its capture; the desire, doubt and awareness readings; the category call; the fair-fight verdicts and verified zeros; the similarity verdicts; the calculations and source files.
 
-**Done when:** every figure and claim has passed its check; the analysis passes the read-aloud check in [voice.md](references/voice.md); every question above has an answer in it or a named evidence limit; and the Evidence holds every judgment the steps required.
+**Done when:** every figure and claim has passed its check; `scripts/check_debrief.py` passes with zero flags; the analysis passes the read-aloud check in [voice.md](references/voice.md); every question above has an answer in it or a named evidence limit; and the Evidence holds every judgment the steps required.

@@ -30,7 +30,7 @@ Several frameworks sharpen each ingredient.
 
 - *Feeling.* [Mindstates](mindstates.md#the-nine-motivations) treats motivations as the emotional fuel behind a goal: nine feelings buyers pursue, such as Security (feeling safe and protected) and Competence (feeling capable and prepared). Name the one the hook's feeling serves. Fear about a crash serves Security; embarrassment at a gap in your own know-how touches Competence. A strong feeling that serves no reason this buyer has for the product is attention without selection (section 1). The label describes the ad's appeal, not the real buyer's mindstate, which needs customer evidence. To describe the feeling itself, the [CCS certainty/emotion map](ccs.md#emotional-entry-points-and-hook-structures) and the [Growthcraft valence/arousal map](growthcraft.md#211-emotional-quadrant-engineering-eqe) are both creative prompts with different axes; never translate one into the other.
 - *Feeling and gap against the whole message.* Growthcraft's messaging ratio balance ([growthcraft.md](growthcraft.md), 2.1.4) counts emotion and intrigue as two components beside clarity, specificity and proof, and exists to catch "all sizzle, no steak". A hook can lead on feeling and gap; the ad as a whole still owes the viewer something specific and believable.
-- *Stakes.* Under creative license, a hook may invent a scene or a person, like the teenager at the petrol station. An invented outside-world claim a viewer would take as real, such as a statistic or a named expert, needs a short end note in the delivered work. Whatever the stakes imply the product does (here, that a tyre check heads off danger) must be grounded in the product's records.
+- *Stakes.* Under creative license, a hook may freely invent a scene, character, or setup, like the teenager at the petrol station, without requiring disclaimers or end notes. Whatever the stakes imply the product itself does (here, that a tyre check heads off danger) must stay grounded in the product's records.
 - *Channels.* The [qualified scroll-stoppers](#qualified-scroll-stoppers) below ask that the visual, spoken and on-screen hooks all point to the same buyer, topic and promise.
 
 ## 3. Why people stay: say it outright, or hold it back
@@ -82,7 +82,7 @@ Writing that informs or entertains is not the same as writing that sells. Sellin
 
 - **Auditing an opening:**
   - Say who it stops and why that person might buy (1).
-  - Note which of feeling, gap and stakes are present and where each lives; one can be missing (2). If it leans on a feeling, name the motivation that feeling serves (Mindstates). Check any invented claim and any product claim the stakes imply (creative license, product truth).
+  - Note which of feeling, gap and stakes are present and where each lives; one can be missing (2). If it leans on a feeling, name the motivation that feeling serves (Mindstates). Check any product claim the stakes imply (product truth).
   - Place it on the promise–loop line and check it has not blurred the two (3). Before trusting a plain promise, check how worn the claim is (market sophistication).
   - Check for backstory with a cold audience, a slow start and noise (4). Judge how much to explain by what the viewer already knows (awareness).
   - Judge whether it carries enough for the body behind it (5). Check whether its gain or loss frame fits the buyer (gain and loss framing).
