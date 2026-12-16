@@ -22,6 +22,19 @@ Keep the two outcomes separate:
 | Little delivery with a verified constraint or unknown opportunity | State what cannot be judged and why; do not invent creative rejection. |
 | Attractive acquisition cost on little spend | Potential acquisition signal, not proof that efficiency survives scale. |
 
+### Daily trajectory versus period averages
+
+**Industry inference:** period averages compress timing into one number and can hide whether an ad is gaining strength, holding steady, or fading. When daily rows are available, inspect the ad's daily series alongside its 7-day or lifetime total for three signals: **consistency** (several solid days outweigh one standout day), **direction** (whether the last 2–3 days are climbing or slipping), and **spike dependence** (distrusting a weekly average carried by one outlier day or an email/promo spike).
+
+| Daily pattern | How the period average misleads | Creative reading |
+| --- | --- | --- |
+| Outlier high-order day or promo spike | One big day inflates a mediocre ad into an apparent leader. | Treat the weekly average with caution rather than calling the angle proven. |
+| Isolated bad day | One off day hides a steadily working ad inside the weekly total. | Look at the surrounding days before dismissing the creative. |
+| Recent turnaround | A weak 7-day average hides an ad that just started picking up. | Note the late turn rather than judging only from the weak early days. |
+| Multi-day stall | A strong 7-day or lifetime average hides an ad that went flat over the last few days (or whose opening 20% of spend carried the whole lifetime total). | Read the current slide rather than treating early strength as current momentum. |
+
+Read daily movement alongside conversion lag, daily conversion volume, and ordinary day-to-day noise; specific time cues (last 7 days, 2–3 days, first 20% of spend) are hypotheses, not hard cutoffs. Use daily trajectory to sharpen what creative lessons and next moves you recommend — never turn it into an account move such as pausing or moving an ad between campaigns.
+
 ## Inspect the actual creative
 
 Match each asset and version to its complete capture ([video capture](video-capture.md)), full primary texts, headlines, CTA, destination, offer and configured variants. A stable asset ID locates evidence; it does not replace checking the bytes and depth of the capture. Verify current copy and destination separately. Configured options do not establish which combination delivered.
@@ -53,7 +66,7 @@ Fractional order credits are not counts of people; preserve the meaning of any f
 
 ## Video
 
-Use the video's full capture, read whole, and its copy. Inspect the opening, spoken and visual sequence, proof/demonstration, close, caption/overlay timing, transitions, sound, length and placement-dependent legibility. Note partial endings or uncertainty beside claims that depend on them.
+Use the video's full capture, read whole, **together with its paired `.storyboard.jpg` sheet when present** (named in the capture header beside the canonical `.detailed.md`), and its copy. Inspect the opening, spoken and visual sequence, proof/demonstration, close, caption/overlay timing, transitions, sound, length, visual framing/contrast and placement-dependent legibility. When a decision turns on tiny text, occlusion or an unsampled tail frame, pull native-resolution PNGs with `--extract-frames` rather than guessing from prose. Note partial endings or uncertainty beside claims that depend on them.
 
 Ask whether the hook promises what the body delivers, whether the viewer can follow the argument, and whether cuts, graphics or captions support or distract from the person, product and proof. Preserve the speaker's connection to the viewer when that connection is the proposed strength. Judge actual execution and buyer effect; editor background is not an explanation. Neither a graphic count nor a prescribed cut interval diagnoses an edit.
 
@@ -90,4 +103,8 @@ Use this when comparing an ad with a changed version, whether it won, lost or wa
 
 **Map only differences that could matter.** Describe source, variant and possible consequence for relevant dimensions: promise/desire, opening and structure, proof, offer/destination, language/tone/framing, story or explanation sequence. Ask what originally made the argument credible, how the story connected, and whether opposing strengths worked together, such as aspiration and relatability. These are observed qualities and mechanism hypotheses; do not score relatability, psychological alignment, framing ratios or perceived pain. Look for removed context, a weaker reason to believe, lost focus, unnatural performance, changed tone or extra friction. More graphics, benefits or named heuristics do not automatically make an improvement. A new label is not a meaningful new argument.
 
+A shared product theme is not the same promise. Compare the actual words and demonstrations: a feature label such as "Snap-fit lid" does not itself promise "No spills in your bag." Keep what the buyer is offered separate from the proof used to support it before calling two arguments the same.
+
 **Explain and choose the separating move.** Give the observed result, strongest supported explanation or "cause unknown", hypotheses and contrary evidence. Use qualitative confidence with a reason, never canned effect sizes or subjective drift scores. An isolation can keep the same visual or change only copy, duration or a closing beat. An expansion may bundle changes for a useful new treatment; do not claim it isolates one cause. Changing creator, setting and composition can affect human response as well as platform delivery, so improved delivery would not isolate platform classification.
+
+Keep the editing instruction separate from what the comparison can establish. "Change only the opening" tells the editor what to change deliberately; it does not remove a different product, offer, page or delivery period from the comparison. If a new version reaches a historical ad's useful cost per order, it can be a viable new ad without establishing why the old one worked or which part of the new one carried it. Preserve that limit in the sentence interpreting the future result, rather than stating it earlier and then contradicting it. If you recommend a test to learn whether a new opening helps, compare it against a safe alternative opening for the same current product; hold headline, format, rest of the ad, offer and destination fixed when testing only a visual demonstration, and describe the result as a comparison of two complete openings if the headline changes too.

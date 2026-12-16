@@ -71,7 +71,7 @@ not a substitute for an actual normalized row link.
 measurement_basis is a row object keyed by spend/new_orders/new_revenue. Each
 basis declares population, geography, date_basis, timezone and attribution as
 verified non-empty strings. Unknown or differing bases suppress the affected
-ncac/nc_roas/new_aov only; underlying amounts and reconciliation remain. These
+cost_per_new_order/nc_roas/new_aov only; underlying amounts and reconciliation remain. These
 are declarations to verify at source, not proof of geography or attribution.
 
 Hook/hold rates use confirmed media_type=video rows only. Meta's exact actions
@@ -677,7 +677,7 @@ def _build_group(definition: dict, buckets: dict[tuple[str, str, str], list[dict
     acquisition = {
         name: _compatible_basis(rows, numerator, denominator)
         for name, numerator, denominator in (
-            ("ncac", "spend", "new_orders"),
+            ("cost_per_new_order", "spend", "new_orders"),
             ("nc_roas", "new_revenue", "spend"),
             ("new_aov", "new_revenue", "new_orders"),
         )
@@ -717,7 +717,11 @@ def _build_group(definition: dict, buckets: dict[tuple[str, str, str], list[dict
         "derived": {
             "ctr": _rate(totals["link_clicks"], totals["impressions"]),
             "cpc": _rate(totals["spend"], totals["link_clicks"]),
-            "ncac": _rate(totals["spend"], totals["new_orders"]) if acquisition["ncac"]["status"] == "compatible" else None,
+            "cost_per_new_order": (
+                _rate(totals["spend"], totals["new_orders"])
+                if acquisition["cost_per_new_order"]["status"] == "compatible"
+                else None
+            ),
             "nc_roas": _rate(totals["new_revenue"], totals["spend"]) if acquisition["nc_roas"]["status"] == "compatible" else None,
             "new_aov": _rate(totals["new_revenue"], totals["new_orders"]) if acquisition["new_aov"]["status"] == "compatible" else None,
             "hook_rate": _rate(video_views, video_impressions),

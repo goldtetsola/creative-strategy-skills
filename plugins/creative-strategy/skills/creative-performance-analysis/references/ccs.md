@@ -10,7 +10,7 @@
 ## Core Principle Shift
 
 **V1.0:** Start with WHO (demographics/mindstate) -> Find moments
-**V2.0 default:** When market–cohort fit is material, verify it first. Then start with WHEN (regret moments) when a felt moment exists -> Determine WHO experiences it; otherwise route to Non-Moment or Identity/Positioning.
+**V2.0 default:** When [market–cohort fit](market-cohort-fit.md) is material, verify it first. Then start with WHEN (regret moments) when a felt moment exists -> Determine WHO experiences it; otherwise route to Non-Moment or Identity/Positioning.
 
 **Why:** People don't buy because they fit a persona. Specific moments often drive behavior, but not every purchase has a felt moment. Do not force regret or pain-agitation onto abstract, delayed, unaware, or identity-led purchases.
 
@@ -230,7 +230,7 @@ Calculate these only for confirmed video creatives, with compatible scope and a 
 
 **Hierarchy Inversion:**
 - V1.0: WHO (mindstate) -> moments
-- V2.0: Verify market–cohort fit when material, then route from buyer evidence: felt moment -> Moment-Driven; otherwise Non-Moment or Identity/Positioning
+- V2.0: Verify [market–cohort fit](market-cohort-fit.md) when material, then route from buyer evidence: felt moment -> Moment-Driven; otherwise Non-Moment or Identity/Positioning
 
 **Framing:**
 - Choose loss, gain, or mixed emphasis from the brief and buyer evidence. Earlier numerical ratios are not operating requirements or empirically derived copy targets.
